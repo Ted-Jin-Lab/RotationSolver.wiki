@@ -62,4 +62,29 @@
 
 ### AddOtherCheck
 
-该方法用于加入用户自己的在判断该技能必要的判断。往往和自己的循环特征有关。
+该方法用于加入用户自己的在判断该技能必要的判断。往往和自己的循环特征有关，为保证技能的额外判断只添加一次，需要将这些判断写在类的静态构造器内。
+
+``` c#
+using XIVAutoAttack.Actions;
+using XIVAutoAttack.Combos.Basic;
+using XIVAutoAttack.Data;
+using XIVAutoAttack.Helpers;
+using static XIVAutoAttack.Combos.Tank.WARCombos.WARCombo_Qiushui;
+
+namespace XIVAutoAttack.Combos.Tank.WARCombos;
+
+internal class WARCombo_Qiushui :WARCombo_Base<CommandType>
+{
+    public enum CommandType : byte
+    {
+        None,
+    }
+    
+    static WARCombo_Qiushui()
+    {
+        //保证原初之魂释放期间内，战场风暴能覆盖到
+        InnerBeast.AddOtherCheck(b => !Player.WillStatusEndGCD(3, 0, true, StatusID.SurgingTempest));
+    }
+}
+```
+
