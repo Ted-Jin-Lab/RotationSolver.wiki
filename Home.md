@@ -113,6 +113,8 @@ internal class WARCombo_Qiushui :WARCombo_Base<CommandType>
 
 该代码能打出不会掉`战场风暴`的情况下，尽可能多的打出`连击暴风斩`，且动乱不会断。 
 
+ShouldUse即为技能基本判断，所有技能在使用前都必须测一下ShouldUse，详见？。
+
 一般情况下，写在前面的技能优先级更高。大多数情况下`AOE`应该放在`单体`的前面（记`AOE `> `单体`），在同为AOE或单体情况下`大招` >`DOT` > `Combo后` > `Combo`前。不过具体的设计则是根据职业的循环逻辑的，上述仅为一般情况。
 
 ## 效果展示
