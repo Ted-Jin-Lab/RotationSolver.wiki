@@ -23,9 +23,9 @@
 | ---------------- | --------------------------------- |
 | WillStatusEndGCD | 状态在多少个GCD后状态是否会消失。 |
 | WillStatusEnd    | 在多少秒后状态是否会消失          |
-| FindStatusTime   | 找到该状态的剩余时间              |
-| FindStatusStack  | 找到该状态的层数                  |
-| HaveStatus       | 是否有该状态                      |
+| StatusTime   | 找到该状态的剩余时间              |
+| StatusStack  | 找到该状态的层数                  |
+| HasStatus       | 是否有该状态                      |
 
 ## 职业量谱
 
